@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#050508">
+  <meta name="description" content="درس الذكاء — مدرس AI يشرح دروسك من PDF">
+
+  <title>درس الذكاء</title>
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="icons/Icon-192.png">
+
+  <!-- Arabic font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- pdfjs — required by pdfx package on web -->
+  <script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+  <script>
+    if (typeof pdfjsLib !== 'undefined') {
+      pdfjsLib.GlobalWorkerOptions.workerSrc =
+        'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+    }
+  </script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #050508;
+      font-family: 'Tajawal', sans-serif;
+      direction: rtl;
+      overflow: hidden;
+    }
+    /* Splash loader */
+    #splash {
+      position: fixed;
+      inset: 0;
+      background: #050508;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.4s;
+    }
+    #splash .logo {
+      font-size: 52px;
+      margin-bottom: 16px;
+    }
+    #splash .title {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 24px;
+      font-weight: 800;
+      color: #F0EEF8;
+      margin-bottom: 8px;
+    }
+    #splash .sub {
+      font-family: 'Tajawal', sans-serif;
+      font-size: 13px;
+      color: #6B6B8A;
+      margin-bottom: 36px;
+    }
+    .spinner {
+      width: 36px;
+      height: 36px;
+      border: 3px solid rgba(108, 99, 255, 0.15);
+      border-top-color: #6C63FF;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <!-- Splash screen shown until Flutter is ready -->
+  <div id="splash">
+    <div class="logo">🎓</div>
+    <div class="title">درس الذكاء</div>
+    <div class="sub">مدرس AI يشرح دروسك</div>
+    <div class="spinner"></div>
+  </div>
+
+  <script>
+    // Hide splash when Flutter app is ready
+    window.addEventListener('flutter-first-frame', function () {
+      const splash = document.getElementById('splash');
+      if (splash) {
+        splash.style.opacity = '0';
+        setTimeout(() => splash.remove(), 400);
+      }
+    });
+  </script>
+
+  <!-- Flutter Web bootstrap -->
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>
